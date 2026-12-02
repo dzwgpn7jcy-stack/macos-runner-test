@@ -1,0 +1,22 @@
+name: smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "smoke-test" ]
+jobs:
+  hello-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "hello from $(uname -a)"
+          gcc --version | head -1
+          echo 'int main(){return 0;}' > /tmp/t.c && gcc /tmp/t.c -o /tmp/t && echo compile-ok
+  hello-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "hello from $(uname -a)"
+          sw_vers
+          clang --version | head -1
